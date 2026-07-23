@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eva Gerdt — The Vintage Luxury Virtual Model</title>
+<meta name="description" content="Eva Gerdt is the vintage luxury virtual model — a 1960s Riviera world, built frame by frame for brands that speak to affluent men." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#14100C;
+    --surface:#1E1813;
+    --surface-2:#241D16;
+    --brass:#C9A24B;
+    --brass-hi:#E4C877;
+    --cream:#ECE3D2;
+    --muted:#9A8F7C;
+    --line:rgba(201,162,75,.28);
+    --line-soft:rgba(201,162,75,.14);
+    --maxw:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Jost',system-ui,sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1.05}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-family:'Jost',sans-serif;font-weight:400;
+    font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--brass);
+  }
+  .rule{height:1px;background:var(--line);border:0;width:100%}
+
+  /* ---------- ambient lamplight ---------- */
+  .glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px);opacity:.5;z-index:0}
+  .glow.a{width:520px;height:520px;background:radial-gradient(circle,rgba(201,162,75,.20),transparent 68%)}
+  .glow.b{width:640px;height:640px;background:radial-gradient(circle,rgba(180,120,60,.14),transparent 70%)}
+
+  /* ---------- top nav ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 28px;
+    background:linear-gradient(to bottom,rgba(20,16,12,.78),rgba(20,16,12,0));
+    transition:background .4s ease,padding .4s ease;
+  }
+  header.nav.solid{background:rgba(20,16,12,.94);padding:14px 28px;border-bottom:1px solid var(--line-soft)}
+  .wordmark{font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:.22em;color:var(--cream)}
+  .nav-links{display:flex;gap:30px}
+  .nav-links a{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+  .nav-links a:hover{color:var(--brass-hi)}
+  .nav-toggle{display:none;background:none;border:0;color:var(--cream);font-size:1.4rem;cursor:pointer}
+
+  /* ---------- hero ---------- */
+  /* split hero: media pane + dark text pane */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column}
+  .hero-media{position:relative;flex:1 1 auto;min-height:42svh;overflow:hidden;background:var(--surface)}
+  .hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(20,16,12,0) 62%,rgba(20,16,12,.5))}
+  .hero-body{flex:0 0 auto;background:var(--bg);display:flex;align-items:center}
+  .hero-body-inner{max-width:var(--maxw);width:100%;margin:0 auto;padding:38px 28px 46px}
+  .hero .kicker{color:var(--brass-hi);display:block;margin-bottom:16px}
+  .hero .stat .l{color:var(--muted)}
+  .hero .stat{border-right-color:var(--line)}
+  .hero h1{font-size:clamp(3rem,8vw,6.4rem);letter-spacing:.03em;color:var(--cream)}
+  @media(min-width:901px){
+    .hero{flex-direction:row}
+    .hero-media{order:2;flex:1 1 54%}
+    .hero-body{flex:1 1 46%}
+    .hero-body-inner{max-width:600px;margin:0 auto;padding:0 6vw}
+  }
+  .hero .tagline{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+    font-size:clamp(1.1rem,2.4vw,1.65rem);color:var(--cream);opacity:.92;
+    margin-top:10px;max-width:30ch;line-height:1.4;
+  }
+  .stats{display:flex;flex-wrap:wrap;gap:0;margin-top:34px}
+  .stat{padding:2px 26px 2px 0;margin-right:26px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0;margin-right:0}
+  .stat .n{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--brass-hi);line-height:1}
+  .stat .l{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
+  .btn{
+    display:inline-block;font-family:'Jost',sans-serif;font-weight:400;
+    font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;
+    padding:15px 30px;border:1px solid var(--brass);transition:all .35s ease;cursor:pointer;
+  }
+  .btn.solid{background:var(--brass);color:#1a1509}
+  .btn.solid:hover{background:var(--brass-hi);border-color:var(--brass-hi)}
+  .btn.ghost{background:transparent;color:var(--cream)}
+  .btn.ghost:hover{background:rgba(201,162,75,.12);border-color:var(--brass-hi);color:var(--brass-hi)}
+
+  /* ---------- generic section ---------- */
+  section{position:relative;padding:clamp(72px,11vw,140px) 0;z-index:1}
+  .section-head{max-width:720px;margin-bottom:52px}
+  .section-head h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-top:16px;letter-spacing:.01em}
+  .lede{font-size:1.02rem;color:var(--muted);margin-top:18px;font-weight:300}
+
+  /* ---------- world / lore ---------- */
+  #world{background:var(--bg)}
+  .world-copy{max-width:760px}
+  .world-copy p{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.6vw,1.7rem);
+    line-height:1.5;color:var(--cream);margin-bottom:22px;font-weight:300;
+  }
+  .world-copy p.small{font-size:1.05rem;color:var(--muted);font-family:'Jost',sans-serif;line-height:1.7}
+  .visual-code{margin-top:26px;padding-top:26px;border-top:1px solid var(--line-soft)}
+  .visual-code .eyebrow{display:block;margin-bottom:12px}
+  .lore-grid{
+    margin-top:60px;display:grid;grid-template-columns:repeat(12,1fr);gap:14px;
+  }
+  .lore-grid figure{position:relative;overflow:hidden;background:var(--surface)}
+  .lore-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .lore-grid figure:hover img{transform:scale(1.05)}
+  .lore-grid figure{outline:1px solid transparent;transition:outline-color .4s}
+  .lore-grid figure:hover{outline-color:var(--line)}
+  .l-tall{grid-column:span 4;grid-row:span 2;aspect-ratio:auto}
+  .l-wide{grid-column:span 8}
+  .l-4{grid-column:span 4}
+  .l-6{grid-column:span 6}
+  .lore-grid figure:not(.l-tall){aspect-ratio:4/5}
+  .l-wide{aspect-ratio:16/10 !important}
+  .l-6{aspect-ratio:3/2 !important}
+
+  /* ---------- portfolio ---------- */
+  #portfolio{background:linear-gradient(180deg,var(--bg),var(--surface) 50%,var(--bg))}
+  .chapter{margin-bottom:clamp(56px,8vw,96px)}
+  .chapter:last-child{margin-bottom:0}
+  .chapter-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid var(--line-soft)}
+  .chapter-head h3{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+  .chapter-head .desc{font-size:.9rem;color:var(--muted);max-width:34ch;text-align:right}
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gal figure{position:relative;overflow:hidden;background:var(--surface);aspect-ratio:3/4;outline:1px solid transparent;transition:outline-color .4s}
+  .gal figure img,.gal figure video{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .gal figure:hover img{transform:scale(1.05)}
+  .gal figure:hover{outline-color:var(--line)}
+  .gal figure.lead{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .reel-badge{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:7px;
+    font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);
+    background:rgba(20,16,12,.6);padding:5px 10px;border:1px solid var(--line-soft);backdrop-filter:blur(4px)}
+  .reel-badge::before{content:"";width:0;height:0;border-left:7px solid var(--brass-hi);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+
+  /* ---------- for brands ---------- */
+  #brands{background:var(--surface)}
+  .brands-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .audience h3{font-size:1.5rem;margin-bottom:22px;color:var(--cream)}
+  .aud-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+  .aud-row .k{font-size:.82rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .aud-row .v{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--brass-hi)}
+  .aud-note{margin-top:20px;font-size:.92rem;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif}
+
+  .why h3{font-size:1.5rem;margin-bottom:8px;color:var(--cream)}
+  .why-item{padding:20px 0;border-bottom:1px solid var(--line-soft)}
+  .why-item h4{font-family:'Jost',sans-serif;font-weight:500;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+  .why-item p{font-size:.95rem;color:var(--cream);opacity:.9}
+
+  /* case study */
+  .case{margin-top:clamp(60px,9vw,110px);position:relative;
+    border:1px solid var(--line);padding:clamp(30px,5vw,58px);background:var(--surface-2)}
+  .case .eyebrow{display:block;margin-bottom:14px}
+  .case h3{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:20px}
+  .case .intro{max-width:60ch;color:var(--cream);opacity:.9;font-size:1rem}
+  .case .intro b{color:var(--brass-hi);font-weight:400}
+  .case-top{display:grid;grid-template-columns:1.35fr .65fr;gap:44px;align-items:center}
+  .case-img{overflow:hidden;border:1px solid var(--line-soft);aspect-ratio:4/5;background:var(--surface)}
+  .case-img img{width:100%;height:100%;object-fit:cover;object-position:center top}
+  @media(max-width:760px){.case-top{grid-template-columns:1fr;gap:26px}.case-img{aspect-ratio:3/4}}
+  .case-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:36px 0;background:var(--line-soft);border:1px solid var(--line-soft)}
+  .case-stat{background:var(--surface-2);padding:26px 18px;text-align:center}
+  .case-stat .n{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,3.2rem);color:var(--brass-hi);line-height:1}
+  .case-stat .l{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .case blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.2rem,2.6vw,1.6rem);
+    line-height:1.5;color:var(--cream);max-width:64ch;padding-left:22px;border-left:2px solid var(--brass)}
+
+  /* formats + categories */
+  .formats{margin-top:clamp(56px,8vw,90px)}
+  .fmt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:30px}
+  .fmt{background:var(--surface);padding:28px 26px}
+  .fmt h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream);margin-bottom:8px}
+  .fmt p{font-size:.9rem;color:var(--muted)}
+  .cats{margin-top:34px;font-size:.9rem;letter-spacing:.08em;color:var(--muted)}
+  .cats span{color:var(--brass)}
+
+  /* inquiry */
+  .inquiry{margin-top:clamp(56px,8vw,90px);display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .inquiry h3{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:16px}
+  .inquiry p{color:var(--muted);font-size:.98rem;margin-bottom:8px}
+  .inquiry .mail{color:var(--brass-hi);letter-spacing:.05em}
+  form.iform{display:flex;flex-direction:column;gap:14px}
+  .iform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .iform input,.iform select,.iform textarea{
+    background:var(--bg);border:1px solid var(--line-soft);color:var(--cream);
+    font-family:'Jost',sans-serif;font-weight:300;font-size:.9rem;padding:13px 14px;width:100%;
+  }
+  .iform input:focus,.iform select:focus,.iform textarea:focus{outline:none;border-color:var(--brass)}
+  .iform textarea{min-height:96px;resize:vertical}
+  .iform button{margin-top:4px;align-self:flex-start}
+
+  /* ---------- newsletter ---------- */
+  #newsletter{background:var(--bg);text-align:center}
+  #newsletter .section-head{margin:0 auto 30px}
+  #newsletter h2{font-size:clamp(2rem,4.5vw,3rem)}
+  .news-form{display:flex;gap:12px;max-width:460px;margin:0 auto;justify-content:center;flex-wrap:wrap}
+  .news-form input{flex:1;min-width:220px;background:var(--surface);border:1px solid var(--line-soft);color:var(--cream);
+    font-family:'Jost',sans-serif;font-size:.9rem;padding:14px 16px}
+  .news-form input:focus{outline:none;border-color:var(--brass)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--surface);border-top:1px solid var(--line-soft);padding:56px 0 40px;position:relative;z-index:1}
+  .foot-disc{font-size:.82rem;color:var(--muted);max-width:60ch;line-height:1.7}
+  .foot-links{display:flex;gap:26px;flex-wrap:wrap;margin:26px 0 20px}
+  .foot-links a{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);transition:color .3s}
+  .foot-links a:hover{color:var(--brass-hi)}
+  .foot-copy{font-size:.72rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:900px){
+    .brands-grid{grid-template-columns:1fr;gap:44px}
+    .inquiry{grid-template-columns:1fr;gap:30px}
+    .fmt-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:760px){
+    .nav-links{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;gap:0;
+      background:rgba(20,16,12,.98);padding:82px 28px 28px;transform:translateY(-100%);transition:transform .4s ease;height:auto}
+    .nav-links.open{transform:none}
+    .nav-links a{padding:16px 0;border-bottom:1px solid var(--line-soft);font-size:.9rem}
+    .nav-toggle{display:block;z-index:60}
+    .gal{grid-template-columns:repeat(2,1fr)}
+    .gal figure.lead{grid-column:span 2;grid-row:auto;aspect-ratio:3/4}
+    .case-stats{grid-template-columns:1fr}
+    .lore-grid{grid-template-columns:repeat(6,1fr)}
+    .l-tall,.l-wide,.l-4,.l-6{grid-column:span 6 !important;grid-row:auto !important;aspect-ratio:4/5 !important}
+    .chapter-head .desc{text-align:left}
+    .stat{padding-right:18px;margin-right:18px}
+    .stat .n{font-size:1.5rem}
+    .hero h1{font-size:clamp(2.7rem,11vw,4.6rem)}
+    .hero .tagline{font-size:1.05rem}
+    .hero-body-inner{padding:30px 24px 40px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .lore-grid img,.gal figure img{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="wordmark">EVA GERDT</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#world">The World</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#brands">For Brands</a>
+    <a href="#newsletter">Newsletter</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline poster="images/posters/hero.jpg">
+      <source src="videos/hero.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="hero-body">
+    <div class="hero-body-inner">
+      <span class="eyebrow kicker">Vintage Luxury · Cinematic · Virtual</span>
+      <h1>Eva Gerdt</h1>
+      <p class="tagline">The vintage luxury virtual model — a 1960s Riviera world, built frame by frame for brands that speak to affluent men.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">20K+</div><div class="l">Followers</div></div>
+        <div class="stat"><div class="n">1.8M</div><div class="l">Monthly views</div></div>
+        <div class="stat"><div class="n">200–670K</div><div class="l">Top reels</div></div>
+      </div>
+      <div class="cta-row">
+        <a href="#brands" class="btn solid">For Brands</a>
+        <a href="#world" class="btn ghost">Enter Eva's World</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD -->
+<section id="world">
+  <span class="glow a" style="top:6%;right:-120px"></span>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">The World of Eva</span>
+    </div>
+    <div class="world-copy reveal">
+      <p>Eva lives where the century was at its most beautiful. Sleeper trains crossing the Alps at dawn. The Riviera in late September, when the crowds have gone and the light turns gold.</p>
+      <p>Ballet studios with the windows open. Grand hotels. The long hood of a car that was designed, not computed. She moves through a world of discipline and ease — the poise of a dancer, the calm of someone who has never been anywhere that wasn't beautiful.</p>
+      <p>Eva Gerdt is not a person. She is a world — and every frame of it is made by hand.</p>
+      <div class="visual-code">
+        <span class="eyebrow">The Visual Code</span>
+        <p class="small">Vintage cinema. Mediterranean light. Rail journeys and grand interiors. Ballet as posture, not performance. Every image is composed, lit, and art-directed toward a single idea: timeless taste.</p>
+      </div>
+    </div>
+
+    <div class="lore-grid reveal">
+      <figure class="l-tall"><img src="images/lore/riviera-hotel.jpg" alt="Eva on a Riviera terrace" loading="lazy"></figure>
+      <figure class="l-4"><img src="images/lore/paris-cafe.jpg" alt="Eva at a Paris café" loading="lazy"></figure>
+      <figure class="l-4"><img src="images/lore/whisky-lounge.jpg" alt="Eva in a whisky lounge" loading="lazy"></figure>
+      <figure class="l-6"><img src="images/lore/venice.jpg" alt="Eva in Venice" loading="lazy"></figure>
+      <figure class="l-6"><img src="images/lore/paris-1920s.jpg" alt="Eva on the Seine, 1920s" loading="lazy"></figure>
+      <figure class="l-4"><img src="images/lore/library.jpg" alt="Eva in a library" loading="lazy"></figure>
+      <figure class="l-wide"><img src="images/lore/aviation.jpg" alt="Eva aboard a private aircraft" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <span class="glow b" style="top:20%;left:-160px"></span>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2>A selection, not an archive</h2>
+      <p class="lede">Only the flagships and the top converters — the frames that define Eva's world.</p>
+    </div>
+
+    <!-- Riviera -->
+    <div class="chapter reveal">
+      <div class="chapter-head">
+        <h3>Riviera &amp; Côte d'Azur</h3>
+        <span class="desc">Balconies over the sea, late-summer light, the coast at its quietest.</span>
+      </div>
+      <div class="gal">
+        <figure class="lead"><img src="images/portfolio/riviera/yacht-deck.jpg" alt="Eva on a yacht deck" loading="lazy"></figure>
+        <figure><img src="images/portfolio/riviera/sailing-yacht.jpg" alt="Eva at the wheel of a sailing yacht" loading="lazy"></figure>
+        <figure><img src="images/portfolio/riviera/coast-swimsuit.jpg" alt="Eva on the rocks by the sea" loading="lazy"></figure>
+        <figure><img src="images/portfolio/riviera/coast-fishing.jpg" alt="Eva on the coast at sunset" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <!-- Rail -->
+    <div class="chapter reveal">
+      <div class="chapter-head">
+        <h3>Rail Journeys</h3>
+        <span class="desc">Sleeper cars and crossings — the most-saved corner of Eva's world.</span>
+      </div>
+      <div class="gal">
+        <figure class="lead">
+          <video autoplay muted loop playsinline poster="images/posters/rail-01.jpg"><source src="videos/rail-01.mp4" type="video/mp4"></video>
+          <span class="reel-badge">Reel</span>
+        </figure>
+        <figure><img src="images/portfolio/rail/orient-express-platform.jpg" alt="Eva on the platform beside the Orient Express" loading="lazy"></figure>
+        <figure><img src="images/portfolio/rail/compartment-slip.jpg" alt="Eva in a train compartment" loading="lazy"></figure>
+        <figure>
+          <video autoplay muted loop playsinline poster="images/posters/rail-02.jpg"><source src="videos/rail-02.mp4" type="video/mp4"></video>
+          <span class="reel-badge">Reel</span>
+        </figure>
+        <figure><img src="images/portfolio/rail/dining-car.jpg" alt="Eva in a dining car" loading="lazy"></figure>
+        <figure><img src="images/portfolio/rail/train-compartment.jpg" alt="Eva in a vintage compartment" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <!-- Ballet -->
+    <div class="chapter reveal">
+      <div class="chapter-head">
+        <h3>Ballet &amp; Movement</h3>
+        <span class="desc">The discipline underneath the ease. Line, extension, control.</span>
+      </div>
+      <div class="gal">
+        <figure class="lead"><img src="images/portfolio/ballet/gown-split-mirror.jpg" alt="Eva in a standing split before a gilt mirror" loading="lazy"></figure>
+        <figure><img src="images/portfolio/ballet/amalfi-cliff.jpg" alt="Eva in extension on an Amalfi cliff" loading="lazy"></figure>
+        <figure><img src="images/portfolio/ballet/studio-arabesque.jpg" alt="Eva in an arabesque in the studio" loading="lazy"></figure>
+        <figure><img src="images/portfolio/ballet/billiard-split.jpg" alt="Eva in a split on a billiard table" loading="lazy"></figure>
+        <figure><img src="images/portfolio/ballet/bar-split.jpg" alt="Eva in a split at the bar" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <!-- Interiors -->
+    <div class="chapter reveal">
+      <div class="chapter-head">
+        <h3>Interiors &amp; Salons</h3>
+        <span class="desc">Libraries, bars, opera boxes and grand rooms after dark.</span>
+      </div>
+      <div class="gal">
+        <figure class="lead"><img src="images/portfolio/interiors/opera-box.jpg" alt="Eva in an opera box" loading="lazy"></figure>
+        <figure><img src="images/portfolio/interiors/hotel-suite.jpg" alt="Eva in a hotel suite" loading="lazy"></figure>
+        <figure><img src="images/portfolio/interiors/fine-dining.jpg" alt="Eva at a fine dining table" loading="lazy"></figure>
+        <figure><img src="images/portfolio/interiors/paris-balcony.jpg" alt="Eva on a Paris balcony at dusk" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <!-- Americana -->
+    <div class="chapter reveal">
+      <div class="chapter-head">
+        <h3>Americana &amp; Road</h3>
+        <span class="desc">Open hoods, long highways, the 1970s in gold.</span>
+      </div>
+      <div class="gal">
+        <figure class="lead"><img src="images/portfolio/americana/mustang.jpg" alt="Eva in a red convertible on the coast" loading="lazy"></figure>
+        <figure><img src="images/portfolio/americana/classic-car-backseat.jpg" alt="Eva in the back of a classic car" loading="lazy"></figure>
+        <figure><img src="images/portfolio/americana/palm-springs.jpg" alt="Eva poolside in Palm Springs" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR BRANDS -->
+<section id="brands">
+  <span class="glow a" style="bottom:8%;right:-140px"></span>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">For Brands</span>
+      <h2>Put your brand in Eva's world</h2>
+      <p class="lede">Eva reaches an audience luxury brands pay a premium to touch: a mature, affluent Western male following — the core market for whisky, watches, automobiles, yachts, hotels, fragrance and cigars.</p>
+    </div>
+
+    <div class="brands-grid">
+      <div class="audience reveal">
+        <h3>The audience</h3>
+        <div class="aud-row"><span class="k">Male</span><span class="v">97%</span></div>
+        <div class="aud-row"><span class="k">Aged 55+</span><span class="v">61%</span></div>
+        <div class="aud-row"><span class="k">Aged 45+</span><span class="v">82%</span></div>
+        <div class="aud-row"><span class="k">Reach / month</span><span class="v">1.8M</span></div>
+        <div class="aud-row"><span class="k">Following</span><span class="v">20K+</span></div>
+        <div style="margin-top:26px">
+          <span class="eyebrow" style="display:block;margin-bottom:12px">Top geographies</span>
+          <div class="aud-row"><span class="k">United States</span><span class="v">27%</span></div>
+          <div class="aud-row"><span class="k">Germany</span><span class="v">7%</span></div>
+          <div class="aud-row"><span class="k">Italy</span><span class="v">5%</span></div>
+          <div class="aud-row"><span class="k">France</span><span class="v">5%</span></div>
+          <div class="aud-row"><span class="k">United Kingdom</span><span class="v">4%</span></div>
+        </div>
+        <p class="aud-note">A following built entirely through organic reach.</p>
+      </div>
+
+      <div class="why reveal">
+        <h3>Why a virtual model</h3>
+        <p style="color:var(--muted);margin-bottom:12px">Eva is openly virtual — and for a brand, that is precisely the point.</p>
+        <div class="why-item"><h4>Brand-safe by design</h4><p>No scandals, no off-brand behaviour, no morality clauses. The content ceiling is contractual, not personal.</p></div>
+        <div class="why-item"><h4>Fully controllable</h4><p>Any era, any location, any campaign — art-directed to your world, with no production logistics and no scheduling.</p></div>
+        <div class="why-item"><h4>Rights that don't expire</h4><p>The same face, body and world across every asset, forever. No model releases, no renegotiation.</p></div>
+        <div class="why-item"><h4>Transparent by default</h4><p>Clearly disclosed as AI — a modern, future-proof brand asset, not a liability waiting to surface.</p></div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY -->
+    <div class="case reveal">
+      <span class="eyebrow">Proven integration</span>
+      <div class="case-top">
+        <div>
+          <h3>Whisky in frame</h3>
+          <p class="intro">Every brand asks the same question before a placement: does putting a product in the frame cost reach? This reel answers it. A whisky set naturally on the bar beside Eva — no overlay, no hard sell — reached 104,000 views and converted at the top of every benchmark. Product presence did <b>not</b> suppress performance. It rode with it.</p>
+        </div>
+        <figure class="case-img"><img src="images/portfolio/interiors/whisky-bar.jpg" alt="Eva at the whisky bar, glass in frame" loading="lazy"></figure>
+      </div>
+      <div class="case-stats">
+        <div class="case-stat"><div class="n">8.42</div><div class="l">Sub / 1K &nbsp;·&nbsp; top 7+</div></div>
+        <div class="case-stat"><div class="n">7.03</div><div class="l">Save / 1K &nbsp;·&nbsp; top 6+</div></div>
+        <div class="case-stat"><div class="n">18.0%</div><div class="l">Profile → Follow</div></div>
+      </div>
+      <blockquote>The product lives inside a luxury scene rather than in front of it. The viewer buys the atmosphere — and the product becomes part of what they're reaching for.</blockquote>
+    </div>
+
+    <!-- FORMATS -->
+    <div class="formats reveal">
+      <span class="eyebrow">How we work together</span>
+      <div class="fmt-grid">
+        <div class="fmt"><h4>In-frame integration</h4><p>Product held or featured naturally in scene — ideal for spirits and fragrance.</p></div>
+        <div class="fmt"><h4>Environmental placement</h4><p>Product within the luxury setting — watches, automobiles, hotels, yachts, cigars.</p></div>
+        <div class="fmt"><h4>Dedicated reel</h4><p>A bespoke film built around your brand and campaign concept.</p></div>
+        <div class="fmt"><h4>Story series</h4><p>Supporting Stories to extend reach and deepen the campaign.</p></div>
+      </div>
+      <p class="cats"><span>Categories &nbsp;/&nbsp;</span> Spirits &amp; whisky · Watches · Jewellery · Fragrance · Automotive · Hotels &amp; travel · Vintage fashion</p>
+    </div>
+
+    <!-- INQUIRY -->
+    <div class="inquiry reveal">
+      <div>
+        <h3>Tell us about your product</h3>
+        <p>We reply within 48 hours with formats and availability.</p>
+        <p>Or write directly: <span class="mail">brands@evagerdt.com</span></p>
+        <p style="margin-top:22px"><a href="downloads/eva-media-kit.pdf" download class="btn ghost">Download Media Kit</a></p>
+      </div>
+      <form class="iform" action="mailto:brands@evagerdt.com" method="post" enctype="text/plain">
+        <div class="two">
+          <input type="text" name="Name" placeholder="Name" required>
+          <input type="text" name="Company" placeholder="Company">
+        </div>
+        <div class="two">
+          <input type="email" name="Email" placeholder="Email" required>
+          <select name="Category">
+            <option value="">Category</option>
+            <option>Spirits &amp; whisky</option>
+            <option>Watches</option>
+            <option>Jewellery</option>
+            <option>Fragrance</option>
+            <option>Automotive</option>
+            <option>Hotels &amp; travel</option>
+            <option>Vintage fashion</option>
+          </select>
+        </div>
+        <textarea name="Message" placeholder="Message"></textarea>
+        <button type="submit" class="btn solid">Send inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Behind the Frames</span>
+      <h2>Eva's world, once a month</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto">New work, the stories behind the images, and the places she's been.</p>
+    </div>
+    <form class="news-form reveal" onsubmit="return false">
+      <input type="email" placeholder="Your email">
+      <button type="submit" class="btn solid">Subscribe</button>
+    </form>
+    <p class="reveal" style="text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.14em;margin-top:16px;text-transform:uppercase">Mailerlite embed goes here</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <p class="foot-disc">Eva Gerdt is a virtual model. Every image and film is generated and art-directed. No part of this project depicts a real person.</p>
+    <div class="foot-links">
+      <a href="https://instagram.com/eva.gerdt22" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://patreon.com/EvaGerdt22" target="_blank" rel="noopener">Patreon</a>
+      <a href="https://youtube.com/@eva.gerdt22" target="_blank" rel="noopener">YouTube</a>
+      <a href="#newsletter">Newsletter</a>
+      <a href="mailto:brands@evagerdt.com">brands@evagerdt.com</a>
+    </div>
+    <p class="foot-copy">© 2026 Eva Gerdt</p>
+  </div>
+</footer>
+
+<script>
+  // nav solid on scroll
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>60)},{passive:true});
+  // mobile menu
+  var t=document.getElementById('navToggle'),l=document.getElementById('navLinks');
+  t.addEventListener('click',function(){l.classList.toggle('open')});
+  l.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){l.classList.remove('open')})});
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
